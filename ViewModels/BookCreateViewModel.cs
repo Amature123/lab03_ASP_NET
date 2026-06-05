@@ -21,8 +21,8 @@ public class BookCreateViewModel
     [Range(1000, 10000000, ErrorMessage = "Giá bán phải từ 1.000 đến 10.000.000")]
     public decimal Price { get; set; }
 
-    [Range(0, 10000, ErrorMessage = "Số lượng tồn phải từ 0 đến 10.000")]
-    public int Stock { get; set; }
+    [Range(0, 10000, ErrorMessage = "Số lượng phải từ 0 đến 10.000")]
+    public int Quantity { get; set; }
 
     [Range(0, 10000, ErrorMessage = "Mức tồn tối thiểu phải từ 0 đến 10.000")]
     public int MinStock { get; set; }

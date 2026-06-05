@@ -9,8 +9,7 @@ public class Book
     public string Genre { get; set; } = "";
     public string Publisher { get; set; } = "";
     public decimal Price { get; set; }
-    public int Stock { get; set; }
+    public int Quantity { get; set; }
     public int MinStock { get; set; }
-    public DateTime PublishedAt { get; set; }
     public DateTime LastUpdatedAt { get; set; }
 }

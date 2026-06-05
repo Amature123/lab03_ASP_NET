@@ -1,42 +1,49 @@
 @model BookstoreMvc.ViewModels.BookDetailViewModel
 @{
-    ViewData["Title"] = Model.Title;
+    ViewData["Title"] = "Book Detail";
 }
 
 <div class="page-header">
     <div>
-        <h2 class="page-title">@Model.Title</h2>
-        <p class="product-meta">ISBN: @Model.Isbn</p>
+        <h2 class="page-title">Book Detail</h2>
+        <p class="page-description">Thông tin chi tiết của sách trong kho.</p>
     </div>
     <a class="btn btn-light" asp-controller="Books" asp-action="Index">Quay lại danh sách</a>
 </div>
 
-<div class="form-box" style="max-width:600px">
-    <table class="table">
-        <tr><th>Tác giả</th><td>@Model.Author</td></tr>
-        <tr><th>Thể loại</th><td>@Model.Genre</td></tr>
-        <tr><th>Nhà xuất bản</th><td>@Model.Publisher</td></tr>
-        <tr><th>Giá bán</th><td><strong class="product-price">@Model.PriceText</strong></td></tr>
-        <tr><th>Tồn kho</th><td>@Model.Stock</td></tr>
-        <tr><th>Mức tồn tối thiểu</th><td>@Model.MinStock</td></tr>
-        <tr>
-            <th>Trạng thái</th>
-            <td>
-                @if (Model.StockStatus == "Còn hàng")
-                {
-                    <span class="badge badge-success">@Model.StockStatus</span>
-                }
-                else if (Model.StockStatus == "Sắp hết")
-                {
-                    <span class="badge badge-warning">@Model.StockStatus</span>
-                }
-                else
-                {
-                    <span class="badge badge-danger">@Model.StockStatus</span>
-                }
-            </td>
-        </tr>
-        <tr><th>Ngày xuất bản</th><td>@Model.PublishedAt</td></tr>
-        <tr><th>Cập nhật lần cuối</th><td>@Model.LastUpdatedAt</td></tr>
-    </table>
+<div class="form-layout">
+    <div>
+        <table class="table">
+            <tr><th>ID</th><td>@Model.Id</td></tr>
+            <tr><th>ISBN</th><td>@Model.Isbn</td></tr>
+            <tr><th>Tên sách</th><td>@Model.Title</td></tr>
+            <tr><th>Tác giả</th><td>@Model.Author</td></tr>
+            <tr><th>Thể loại</th><td>@Model.Genre</td></tr>
+            <tr><th>Nhà xuất bản</th><td>@Model.Publisher</td></tr>
+            <tr><th>Giá bán</th><td>@Model.PriceText</td></tr>
+            <tr><th>Số lượng tồn kho</th><td>@Model.Quantity</td></tr>
+            <tr><th>Mức tồn tối thiểu</th><td>@Model.MinStock</td></tr>
+            <tr><th>Giá trị tồn kho</th><td>@Model.InventoryValueText</td></tr>
+            <tr><th>Trạng thái</th><td>@Model.StockStatus</td></tr>
+            <tr><th>Gợi ý nhập hàng</th><td>@Model.ReorderSuggestion</td></tr>
+            <tr><th>Cập nhật lần cuối</th><td>@Model.LastUpdatedText</td></tr>
+        </table>
+    </div>
+
+    <div>
+        <div class="info-box">
+            <h4>Trạng thái tồn kho</h4>
+            <strong>@Model.StockStatus</strong>
+            <p>@Model.ReorderSuggestion</p>
+        </div>
+        <div class="info-box">
+            <h4>Giá trị tồn kho hiện tại</h4>
+            <strong>@Model.InventoryValueText</strong>
+            <p>Tính theo giá bán và số lượng tồn kho hiện có.</p>
+        </div>
+        <div class="info-box">
+            <h4>Cập nhật lần cuối</h4>
+            <strong>@Model.LastUpdatedText</strong>
+        </div>
+    </div>
 </div>

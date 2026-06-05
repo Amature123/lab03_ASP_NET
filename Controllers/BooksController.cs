@@ -13,33 +13,18 @@ public class BooksController : Controller
         _bookService = bookService;
     }
 
-    private BookListItemViewModel ToListItemViewModel(Models.Book b) => new()
-    {
-        Id = b.Id,
-        Isbn = b.Isbn,
-        Title = b.Title,
-        Author = b.Author,
-        Genre = b.Genre,
-        Publisher = b.Publisher,
-        PriceText = b.Price.ToString("N0") + " đ",
-        Stock = b.Stock,
-        StockStatus = _bookService.GetStockStatus(b)
-    };
-
-    [HttpGet]
     public IActionResult Index()
     {
-        var viewModel = _bookService.GetAll()
+        var books = _bookService.GetAll()
             .Select(ToListItemViewModel)
             .ToList();
-        return View(viewModel);
+        return View(books);
     }
 
-    [HttpGet]
     public IActionResult Detail(int id)
     {
         var book = _bookService.GetById(id);
-        if (book == null) return NotFound();
+        if (book == null) return NotFound($"Không tìm thấy sách có id = {id}");
 
         var viewModel = new BookDetailViewModel
         {
@@ -49,34 +34,18 @@ public class BooksController : Controller
             Author = book.Author,
             Genre = book.Genre,
             Publisher = book.Publisher,
-            PriceText = book.Price.ToString("N0") + " đ",
-            Stock = book.Stock,
+            Price = book.Price,
+            Quantity = book.Quantity,
             MinStock = book.MinStock,
-            StockStatus = _bookService.GetStockStatus(book),
-            PublishedAt = book.PublishedAt.ToString("dd/MM/yyyy"),
-            LastUpdatedAt = book.LastUpdatedAt.ToString("dd/MM/yyyy HH:mm")
+            LastUpdatedAt = book.LastUpdatedAt
         };
         return View(viewModel);
     }
 
-    [HttpGet]
     public IActionResult Stats()
     {
-        var books = _bookService.GetAll();
-        var listItems = books.Select(ToListItemViewModel).ToList();
-        var totalValue = books.Sum(b => b.Price * b.Stock);
-
-        var viewModel = new BookStatsViewModel
-        {
-            TotalBooks = books.Count,
-            TotalStock = books.Sum(b => b.Stock),
-            TotalValueText = totalValue.ToString("N0") + " đ",
-            InStockCount = books.Count(b => _bookService.GetStockStatus(b) == "Còn hàng"),
-            LowStockCount = books.Count(b => _bookService.GetStockStatus(b) == "Sắp hết"),
-            OutOfStockCount = books.Count(b => _bookService.GetStockStatus(b) == "Hết hàng"),
-            LowStockBooks = listItems.Where(b => b.StockStatus is "Sắp hết" or "Hết hàng").ToList()
-        };
-        return View(viewModel);
+        var stats = _bookService.GetStats();
+        return View(stats);
     }
 
     [HttpGet]
@@ -98,7 +67,7 @@ public class BooksController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        var viewModel = new BookCreateViewModel { Stock = 1, MinStock = 1 };
+        var viewModel = new BookCreateViewModel { Quantity = 1, MinStock = 1 };
         return View(viewModel);
     }
 
@@ -114,4 +83,16 @@ public class BooksController : Controller
         TempData["SuccessMessage"] = "Đã thêm sách thành công.";
         return RedirectToAction(nameof(Index));
     }
+
+    private static BookListItemViewModel ToListItemViewModel(Models.Book book) => new()
+    {
+        Id = book.Id,
+        Isbn = book.Isbn,
+        Title = book.Title,
+        Author = book.Author,
+        Genre = book.Genre,
+        Price = book.Price,
+        Quantity = book.Quantity,
+        MinStock = book.MinStock
+    };
 }
