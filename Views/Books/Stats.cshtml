@@ -1,0 +1,73 @@
+@model BookstoreMvc.ViewModels.BookStatsViewModel
+@{
+    ViewData["Title"] = "Book Stats";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Thống kê kho sách</h2>
+        <p class="page-description">Tổng quan tình trạng tồn kho của cửa hàng.</p>
+    </div>
+    <a class="btn btn-light" asp-controller="Books" asp-action="Index">Quay lại danh sách</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">@Model.TotalBooks</div>
+        <div class="stat-label">Tổng số đầu sách</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">@Model.TotalStock</div>
+        <div class="stat-label">Tổng tồn kho</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number text-success">@Model.InStockCount</div>
+        <div class="stat-label">Còn hàng</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number text-warning">@Model.LowStockCount</div>
+        <div class="stat-label">Sắp hết</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number text-danger">@Model.OutOfStockCount</div>
+        <div class="stat-label">Hết hàng</div>
+    </div>
+</div>
+
+<div class="info-box">
+    <strong>Tổng giá trị tồn kho:</strong> @Model.TotalValueText
+</div>
+
+@if (Model.LowStockBooks.Count > 0)
+{
+    <h3>Sách cần nhập thêm</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ISBN</th>
+                <th>Tên sách</th>
+                <th>Thể loại</th>
+                <th>Giá bán</th>
+                <th>Tồn kho</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.LowStockBooks)
+            {
+                <tr>
+                    <td>@item.Isbn</td>
+                    <td>@item.Title</td>
+                    <td>@item.Genre</td>
+                    <td>@item.PriceText</td>
+                    <td>@item.Stock</td>
+                    <td>
+                        <span class="badge @(item.StockStatus == "Hết hàng" ? "badge-danger" : "badge-warning")">
+                            @item.StockStatus
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

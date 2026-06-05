@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">Bookstore MVC</h2>
+        <p class="page-description">Mini Bookstore Catalog — Lab03 ASP.NET Core MVC</p>
+    </div>
+</div>
+
+<div class="info-box">
+    <strong>Chào mừng đến với hệ thống quản lý sách!</strong>
+    <p>Dùng menu phía trên để điều hướng giữa các trang.</p>
+</div>
+
+<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:24px">
+    <a class="btn" asp-controller="Books" asp-action="Index">Xem danh sách sách</a>
+    <a class="btn btn-secondary" asp-controller="Books" asp-action="Stats">Xem thống kê</a>
+    <a class="btn btn-secondary" asp-controller="Books" asp-action="Search">Tìm kiếm sách</a>
+    <a class="btn btn-secondary" asp-controller="Books" asp-action="Create">Thêm sách mới</a>
+</div>

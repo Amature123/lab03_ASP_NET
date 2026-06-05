@@ -1,0 +1,27 @@
+@model BookstoreMvc.ViewModels.BookListItemViewModel
+
+<div class="product-card">
+    <h3>@Model.Title</h3>
+    <p class="product-meta">ISBN: @Model.Isbn</p>
+    <p class="product-meta">Tác giả: @Model.Author</p>
+    <p class="product-meta">Thể loại: @Model.Genre</p>
+    <p class="product-price">@Model.PriceText</p>
+    <p>Tồn kho: <strong>@Model.Stock</strong></p>
+    @if (Model.StockStatus == "Còn hàng")
+    {
+        <span class="badge badge-success">@Model.StockStatus</span>
+    }
+    else if (Model.StockStatus == "Sắp hết")
+    {
+        <span class="badge badge-warning">@Model.StockStatus</span>
+    }
+    else
+    {
+        <span class="badge badge-danger">@Model.StockStatus</span>
+    }
+    <div class="card-actions">
+        <a class="btn btn-light" asp-controller="Books" asp-action="Detail" asp-route-id="@Model.Id">
+            Xem chi tiết
+        </a>
+    </div>
+</div>

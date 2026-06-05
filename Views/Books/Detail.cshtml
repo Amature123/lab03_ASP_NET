@@ -1,0 +1,42 @@
+@model BookstoreMvc.ViewModels.BookDetailViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="page-title">@Model.Title</h2>
+        <p class="product-meta">ISBN: @Model.Isbn</p>
+    </div>
+    <a class="btn btn-light" asp-controller="Books" asp-action="Index">Quay lại danh sách</a>
+</div>
+
+<div class="form-box" style="max-width:600px">
+    <table class="table">
+        <tr><th>Tác giả</th><td>@Model.Author</td></tr>
+        <tr><th>Thể loại</th><td>@Model.Genre</td></tr>
+        <tr><th>Nhà xuất bản</th><td>@Model.Publisher</td></tr>
+        <tr><th>Giá bán</th><td><strong class="product-price">@Model.PriceText</strong></td></tr>
+        <tr><th>Tồn kho</th><td>@Model.Stock</td></tr>
+        <tr><th>Mức tồn tối thiểu</th><td>@Model.MinStock</td></tr>
+        <tr>
+            <th>Trạng thái</th>
+            <td>
+                @if (Model.StockStatus == "Còn hàng")
+                {
+                    <span class="badge badge-success">@Model.StockStatus</span>
+                }
+                else if (Model.StockStatus == "Sắp hết")
+                {
+                    <span class="badge badge-warning">@Model.StockStatus</span>
+                }
+                else
+                {
+                    <span class="badge badge-danger">@Model.StockStatus</span>
+                }
+            </td>
+        </tr>
+        <tr><th>Ngày xuất bản</th><td>@Model.PublishedAt</td></tr>
+        <tr><th>Cập nhật lần cuối</th><td>@Model.LastUpdatedAt</td></tr>
+    </table>
+</div>
